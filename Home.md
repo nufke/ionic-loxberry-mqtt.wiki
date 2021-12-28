@@ -6,7 +6,7 @@ Control object (JSON)
 
 ```
 {
-  topic: string (MQTT topic root name)
+  id: string (used as MQTT topic root name)
   name: string (GUI name)
   icon: {
           name: string (ionicons name)
@@ -31,20 +31,20 @@ Control object (JSON)
 MQTT equivalent (example)
 
 ```
-/loxberry/miniserver1/living_room/light_control/name          -> "Light control"
-/loxberry/miniserver1/living_room/light_control/icon/name     -> "md-bulb"   
-/loxberry/miniserver1/living_room/light_control/icon/href     -> "http://myserver.org/bulb.svg"
-/loxberry/miniserver1/living_room/light_control/icon/color    -> "#CECECE"
-/loxberry/miniserver1/living_room/light_control/type          -> "switch"
-/loxberry/miniserver1/living_room/light_control/room          -> "Living Room"
-/loxberry/miniserver1/living_room/light_control/category      -> "Lighting"
-/loxberry/miniserver1/living_room/light_control/is_favorite   -> true
-/loxberry/miniserver1/living_room/light_control/is_visible    -> true
-/loxberry/miniserver1/living_room/light_control/is_protected  -> false
-/loxberry/miniserver1/living_room/light_control/priority      -> 1
-/loxberry/miniserver1/living_room/light_control/state/value   -> "on"
-/loxberry/miniserver1/living_room/light_control/state/format  -> "%s"
-/loxberry/miniserver1/living_room/light_control/state/color   -> "#FFFFFF"
+/<id>/name          -> "Light control"
+/<id>/icon/name     -> "md-bulb"   
+/<id>/icon/href     -> "http://myserver.org/bulb.svg"
+/<id>/icon/color    -> "#CECECE"
+/<id>/type          -> "switch"
+/<id>/room          -> "Living Room"
+/<id>/category      -> "Lighting"
+/<id>/is_favorite   -> true
+/<id>/is_visible    -> true
+/<id>/is_protected  -> false
+/<id>/priority      -> 1
+/<id>/state/value   -> "on"
+/<id>/state/format  -> "%s"
+/<id>/state/color   -> "#FFFFFF"
 ```
 
 Control type, defines style of the button, if any (as string)

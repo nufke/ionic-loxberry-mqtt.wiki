@@ -1,5 +1,3 @@
-# MQTT API and JSON object structure
-
 **NOTE**: MQTT topic API and JSON object structure under development and will change!
 
 ## MQTT topic API

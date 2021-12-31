@@ -26,6 +26,33 @@ The MQTT topic API for controls is listed below. The `json` topic-level can be u
 
 ```
 
+### MQTT category API
+
+```
+/loxberry/app/category/<category-id>/json         -> { "name": "Lighting", ... }
+/loxberry/app/category/<category-id>/name         -> "Lighting"
+/loxberry/app/category/<category-id>/icon/name    -> "md-bulb"   
+/loxberry/app/category/<category-id>/icon/href    -> "http://myserver.org/lighting.svg"
+/loxberry/app/category/<category-id>/icon/color   -> "#CECECE"
+/loxberry/app/category/<category-id>/is_visible   -> true
+/loxberry/app/category/<category-id>/is_protected -> false
+/loxberry/app/category/<category-id>/order        -> 1
+```
+
+### MQTT room API
+
+```
+/loxberry/app/room/<room-id>/json         -> { "name": "Living Room", ... }
+/loxberry/app/room/<room-id>/name         -> "Living Room"
+/loxberry/app/room/<room-id>/icon/name    -> "room"   
+/loxberry/app/room/<room-id>/icon/href    -> "http://myserver.org/living_room.svg"
+/loxberry/app/room/<room-id>/icon/color   -> "#CECECE"
+/loxberry/app/room/<room-id>/image        -> "http://myserver.org/living_room.png"
+/loxberry/app/room/<room-id>/is_visible   -> true
+/loxberry/app/room/<room-id>/is_protected -> false
+/loxberry/app/room/<room-id>/order        -> 1
+```
+
 ## Data model 
 
 ### Control object (JSON)

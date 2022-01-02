@@ -4,10 +4,10 @@
 
 ### MQTT control API
 
-The MQTT topic API for controls is listed below. The `json` topic-level can be used to upload a complete control as JSON object. The other topic-levels can be used to change individual attributes.
+The MQTT topic API for controls is listed below. Note that the topic string does not include the app-specific topic `loxberry/app`
 
 ```
-/loxberry/app/control/<control-id>/json          -> { "name": "Light control", "room": "Living Room", ... }
+/loxberry/app/control/<control-id>/topic         -> "control/1"
 /loxberry/app/control/<control-id>/name          -> "Light control"
 /loxberry/app/control/<control-id>/icon/name     -> "md-bulb"   
 /loxberry/app/control/<control-id>/icon/href     -> "http://myserver.org/bulb.svg"
@@ -29,7 +29,7 @@ The MQTT topic API for controls is listed below. The `json` topic-level can be u
 ### MQTT category API
 
 ```
-/loxberry/app/category/<category-id>/json         -> { "name": "Lighting", ... }
+/loxberry/app/category/<category-id>/topic        -> "category/1"
 /loxberry/app/category/<category-id>/name         -> "Lighting"
 /loxberry/app/category/<category-id>/icon/name    -> "md-bulb"   
 /loxberry/app/category/<category-id>/icon/href    -> "http://myserver.org/lighting.svg"
@@ -42,7 +42,7 @@ The MQTT topic API for controls is listed below. The `json` topic-level can be u
 ### MQTT room API
 
 ```
-/loxberry/app/room/<room-id>/json         -> { "name": "Living Room", ... }
+/loxberry/app/room/<room-id>/topic        -> "room/1"
 /loxberry/app/room/<room-id>/name         -> "Living Room"
 /loxberry/app/room/<room-id>/icon/name    -> "room"   
 /loxberry/app/room/<room-id>/icon/href    -> "http://myserver.org/living_room.svg"
@@ -51,6 +51,14 @@ The MQTT topic API for controls is listed below. The `json` topic-level can be u
 /loxberry/app/room/<room-id>/is_visible   -> true
 /loxberry/app/room/<room-id>/is_protected -> false
 /loxberry/app/room/<room-id>/order        -> 1
+```
+
+### MQTT settings API
+
+The MQTT settings API is introduced to manage general app settings. It also supports an upload of a single JSON object containing all controls/categories/rooms.
+
+```
+/loxberry/app/settings/json     -> { "controls": [ ... ],  "categories": [ ... ], "rooms": [ ... ] }  
 ```
 
 ## Data model 
@@ -63,7 +71,7 @@ Fields indicated with '?' are optional
 
 ```
 {
-  topic: string                      (INTERNAL ONLY, used to track the MQTT topic root name, e.g. /loxberry/app/control/<control-id> )
+  topic: string                      (used to track the MQTT topic name, e.g. /control/<control-id> )
   name: string                       (GUI name)
   icon: {
           name: string               (e.g. ionicons name)
@@ -101,3 +109,36 @@ The control type is a string (enum) which defines the style of the button.
 "text" (no button)
 ```
 
+### Category object (JSON)
+
+```
+{
+  topic: string                      (used to track the MQTT topic name, e.g. /category/<category-id> )
+  name: string                       (GUI name)
+  icon: {
+          name: string               (e.g. ionicons name)
+          href?: string              (URL to custom SVG icon)
+          color?: string             (RGB hex notation, e.g. #FFFFFF)
+        }
+  is_visible?: Boolean               (make invisible)
+  is_protected?: Boolean             (passwd/PIN protected control)
+  order?: Number                     (defines order in list box)
+}
+```
+
+### Room object (JSON)
+
+```
+{
+  topic: string                      (used to track the MQTT topic name, e.g. /room/<room-id> )
+  name: string                       (GUI name)
+  icon: {
+          name: string               (e.g. ionicons name)
+          href?: string              (URL to custom SVG icon)
+          color?: string             (RGB hex notation, e.g. #FFFFFF)
+        }
+  is_visible?: Boolean               (make invisible)
+  is_protected?: Boolean             (passwd/PIN protected control)
+  order?: Number                     (defines order in list box)
+}
+```

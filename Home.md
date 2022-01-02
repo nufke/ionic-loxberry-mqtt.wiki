@@ -1,3 +1,5 @@
 [LoxBerry MQTT App requirements](https://github.com/nufke/ionic-loxberry-mqtt/wiki/requirements)
 
-[MQTT API and JSON object structure](https://github.com/nufke/ionic-loxberry-mqtt/wiki/MQTT-API-and-JSON-object-structure)
+[MQTT topics API](https://github.com/nufke/ionic-loxberry-mqtt/wiki/MQTT-API)
+
+[JSON data model](https://github.com/nufke/ionic-loxberry-mqtt/wiki/JSON-data-model)

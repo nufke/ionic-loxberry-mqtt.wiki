@@ -53,10 +53,10 @@ The MQTT topic API for controls is listed below. Note that the topic string does
 
 # MQTT settings API
 
-The MQTT settings API is introduced to manage general app settings. It also supports an upload of a single JSON object containing all controls/categories/rooms.
+The MQTT settings API is introduced to manage general app settings. It supports an upload of a single JSON object containing all controls, categories and rooms. Upload is incremental, which means changes to existing objects will be overridden and old objects remain available. To flush all objects, an empty string message should be sent. 
 
 ```
-/loxberry/app/settings/json     -> { "controls": [ ... ],  "categories": [ ... ], "rooms": [ ... ] }  
+/loxberry/app/settings/set     -> { "controls": [ ... ],  "categories": [ ... ], "rooms": [ ... ] }  
 ```
 
 

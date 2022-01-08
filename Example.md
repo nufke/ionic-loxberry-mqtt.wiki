@@ -400,11 +400,11 @@ At the moment the App only implements some basic functionality. The following ca
 ## Screenshots
 
 <div>
-<img src="../../blob/main/screenshots/screenshot_rooms.png" style="width:200px; border: 2px solid #ccc;">
+<img src="../blob/main/screenshots/screenshot_rooms.png" style="width:200px; border: 2px solid #ccc;">
 &nbsp;&nbsp;
-<img src="../../blob/main/screenshots/screenshot_categories.png"  style="width:200px; border: 2px solid #ccc;">
+<img src="../blob/main/screenshots/screenshot_categories.png"  style="width:200px; border: 2px solid #ccc;">
 &nbsp;&nbsp;
-<img src="../../blob/main/screenshots/screenshot_lighting.png" style="width:200px;border: 2px solid #ccc;">
+<img src="../blob/main/screenshots/screenshot_lighting.png" style="width:200px;border: 2px solid #ccc;">
 </div>
 
 

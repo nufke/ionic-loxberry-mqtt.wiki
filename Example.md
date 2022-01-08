@@ -397,6 +397,15 @@ At the moment the App only implements some basic functionality. The following ca
 * references to custom icon (svg) files
 * detailed control pages
 
+## Screenshots
+
+<div>
+<img src="../screenshots/screenshot_rooms.png" style="width:200px; border: 2px solid #ccc;">
+&nbsp;&nbsp;
+<img src="../screenshots/screenshot_categories.png"  style="width:200px; border: 2px solid #ccc;">
+&nbsp;&nbsp;
+<img src="../screenshots/screenshot_lighting.png" style="width:200px;border: 2px solid #ccc;">
+</div>
 
 
 

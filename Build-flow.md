@@ -1,5 +1,6 @@
 ### Steps to install and build Android App
 
+The App has been created with Ionic, so follow [these instructions](https://ionicframework.com/docs/intro/cli) first. After this:
 ```
 > git clone https://github.com/nufke/ionic-loxberry-mqtt.git
 > cd ionic-loxberry-mqtt

@@ -23,10 +23,10 @@ Fields indicated with '?' are optional
   is_protected?: Boolean             (passwd/PIN protected control)
   order?: Number                     (defines order in list box)
   state: {
-           value: string or number   (e.g. "on", "off", value)
+           value: string             (e.g. "1", "0", "22.1", "on", "off", ...)
+           states: string[]          (array with valid states for radio buttons)
            format: string            (message format in sprintf notation, can include pre- and post-text, such as units)
            color?: string            (Color in RGB hex notation, e.g. #FFFFFF)
-           message?: string          (message displayed in GUI, composition of value and format fields)
          }
 }
 ```

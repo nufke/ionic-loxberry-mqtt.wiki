@@ -20,7 +20,6 @@ The MQTT topic API for controls is listed below. Note that the topic string does
 /loxberry/app/control/<control-id>/state/value   -> "on"
 /loxberry/app/control/<control-id>/state/format  -> "%s"
 /loxberry/app/control/<control-id>/state/color   -> "#FFFFFF"
-/loxberry/app/control/<control-id>/state/message -> "Test 1-2-3 message"
 
 ```
 

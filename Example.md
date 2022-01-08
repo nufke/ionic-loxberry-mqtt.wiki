@@ -5,6 +5,15 @@ The following simple structure is deployed to the App:
 * 4 categories: heating, audio, sensors and lighting
 * 4 controls per room: music, thermostat, room temperature and a light switch
 
+### Connect to MQTT broker
+
+To be able to send and receive messages through the MQTT broker, you need to register first. The App prototype does not contain a configuration window yet, so please update the MQTT settings in the file [app.module.ts](https://github.com/nufke/ionic-loxberry-mqtt/blob/main/src/app/app.module.ts):
+* ip: MQTT broker IP address
+* username: MQTT broker username
+* password: MQTT broker password
+* port: WebSocket port of MQTT broker (often 9001)
+* path: path to MQTT broker (often empty, then enter '')
+
 ### Loading default structure
 
 For this, we create a JSON object with the following content:
@@ -389,7 +398,7 @@ For example, the temperature in the bedroom can be updated by sending the follow
 loxberry/app/control/8/state/value  21.8
 ```
 
-## Current limitations
+### Current limitations
 
 At the moment the App only implements some basic functionality. The following capabilities are **NOT** implemented yet: 
 * using the images
@@ -397,7 +406,7 @@ At the moment the App only implements some basic functionality. The following ca
 * references to custom icon (svg) files
 * detailed control pages
 
-## Screenshots
+### Screenshots
 
 See README.md for screenshots
 

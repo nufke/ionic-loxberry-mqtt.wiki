@@ -5,6 +5,8 @@ The following simple structure is deployed to the App:
 * 4 categories: heating, audio, sensors and lighting
 * 4 controls per room: music, thermostat, room temperature and a light switch
 
+### Loading default structure
+
 For this, we create a JSON object with the following content:
 
 ```json
@@ -365,13 +367,35 @@ For this, we create a JSON object with the following content:
     ]
 }
 ```
-This object is sent (once) as MQTT topic `/loxberry/app/settings/set` (at the moment, this topic name is hard-coded be will be configurable at a later stage.
+This object is sent (once) as MQTT topic `/loxberry/app/settings/set` (at the moment, this topic name is hard-coded be will be configurable in the App at a later stage.
 
-**NOTE**: Make sure this message is a retained MQTT message, to make sure a restart of the App will receive the initial structure. 
+The App will use the JSON structure to build its internal data model to visualize the rooms, categories and controls. In addition, it will register the topic names for the elements based on the [MQTT API](./MQTT-API).
 
-The App will use this structure to builds its internal data model to visualize the rooms, categories and controls. In addition, it will register the topic names for the elements based on the [MQTT API](./MQTT-API).
+To make updates to the structure, you can resend a new JSON object as MQTT message and the App will perform an **incremental** update. This means items cannot be removed, only added. To flush all elements and the internal App database, an empty message (string) should be sent to `/loxberry/app/settings/set`. 
 
-To make updates to the structure, you can resend a new JSON onject as MQTT message and the App will perform an **incremental** update. This means items cannot be removed, only added. To flush all elements, an empty message should be sent to `/loxberry/app/settings/set`. 
+**NOTE 1**: Make sure this message is a retained MQTT message> In this way, restarting the App will reload the initial structure.
+
+**NOTE 2**: In this example, default state values are given (e.g. temperature), but these fields could be an empty string, which can be overridden by sending a dedicated MQTT topic, see next section. 
+
+**NOTE 3**: The App will not interact with MQTT devices directly. The MQTT API defined for this App enables the control of the App-specific elements. To program hardware devices using this app, you need to run an MQTT-to-MQTT topic translator at a central location (e.g. Raspberry Pi).
+
+## Sending element-specific updates via MQTT
+
+Each individual element in a category, room or control can be changed by sending an update to the corresponing MQTT topic. More details can be found in the [MQTT API](./MQTT-API). 
+
+For example, the temperature in the bedroom can be updated by sending the following MQTT topic:
+
+```
+loxberry/app/control/8/state/value  21.8
+```
+
+## Current limitations
+
+At the moment the App only implements some basic functionality. The following capabilities are **NOT** implemented yet: 
+* using the images
+* changing the colors of icons or text
+* references to custom icon (svg) files
+* detailed control pages
 
 
 

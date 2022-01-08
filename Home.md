@@ -1,5 +1,5 @@
-[LoxBerry MQTT App requirements](../requirements)
+[LoxBerry MQTT App requirements](./requirements)
 
-[MQTT topics API](../MQTT-API)
+[MQTT topics API](./MQTT-API)
 
-[JSON data model](../JSON-data-model)
+[JSON data model](./JSON-data-model)

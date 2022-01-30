@@ -1,18 +1,19 @@
-### Steps to install and build Android App
+## Steps to install and build Android App
 
 The App has been created with Ionic, so follow [these instructions](https://ionicframework.com/docs/intro/cli) first. After this:
 ```
 > git clone https://github.com/nufke/ionic-loxberry-mqtt.git
 > cd ionic-loxberry-mqtt
 > npm install
-> vi src/app/app.module.ts      (to update MQTT broker settings)
 > ionic build
 > ionic capacitor build android --prod
 ```
 
 After this, you can build the App in Android Studio.
 
-### Known problems and solutions
+**NOTE:** The App needs the [LoxBerry JWT Authentication Server](https://github.com/nufke/loxberry-jwt-auth-server) running on your LoxBerry.
+
+## Known problems and solutions
 
 Since Android 9.0 (API level 28), Google dropped support for unsecure network protocols in the Webview. This means access to non-HTTPS URLs will raise the ERR_CLEARTEXT_NOT_PERMITTED error. The recommended approach is to use HTTPS URLs from now on.
 

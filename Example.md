@@ -5,14 +5,11 @@ The following simple structure is deployed to the App:
 * 4 categories: heating, audio, sensors and lighting
 * 4 controls per room: music, thermostat, room temperature and a light switch
 
-### Connect to MQTT broker
+### Connect to LoxBerry 
 
-To be able to send and receive messages through the MQTT broker, you need to register first. The App prototype does not contain a configuration window yet, so please update the MQTT settings in the file [app.module.ts](https://github.com/nufke/ionic-loxberry-mqtt/blob/main/src/app/app.module.ts):
-* ip: MQTT broker IP address
-* username: MQTT broker username
-* password: MQTT broker password
-* port: WebSocket port of MQTT broker (often 9001)
-* path: path to MQTT broker (often empty, then enter '')
+To be able to send and receive messages through the Loxberry MQTT broker, you need to login to the LoxBerry server first. For this, you need to install the [LoxBerry JWT Authentication Server](https://github.com/nufke/loxberry-jwt-auth-server) and register users via the REST-API of this Authentication Server. The Authentication Server listens to port 3030 of the LoxBerry.
+
+After login, the LoxBerry MQTT App will load the MQTT Broker settings from the LoxBerry server.
 
 ### Loading default structure
 
